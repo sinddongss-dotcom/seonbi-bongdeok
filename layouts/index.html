@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ .Site.Title }} | 봉덕동 꼬마김밥 포장</title>
+  <meta name="description" content="{{ .Site.Params.description }}">
+  <meta property="og:title" content="{{ .Site.Title }}">
+  <meta property="og:description" content="{{ .Site.Params.description }}">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="{{ .Permalink }}">
+  <link rel="stylesheet" href="{{ "css/style.css" | relURL }}">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Restaurant",
+    "name": "{{ .Site.Params.shopName }}",
+    "servesCuisine": "김밥, 분식",
+    "areaServed": "{{ .Site.Params.area }}"{{ with .Site.Params.address }},
+    "address": "{{ . }}"{{ end }}{{ with .Site.Params.phone }},
+    "telephone": "{{ . }}"{{ end }}{{ with .Site.Params.openingHours }},
+    "openingHours": "{{ . }}"{{ end }}
+  }
+  </script>
+</head>
+<body>
+  <header class="hero">
+    <p class="eyebrow">대구 남구 봉덕동 · 꼬마김밥 포장</p>
+    <h1>선비꼬마김밥<br>봉덕점</h1>
+    <p class="lead">한입 크기라 가볍게 나눠 먹기 좋은 꼬마김밥.<br>앞산·영대병원 근처에서 포장 한 끼가 필요할 때 들러보세요.</p>
+    <p class="badges"><span>식품안심업소</span><span>세스코 해충방지 관리</span></p>
+    <div class="actions">
+      <a class="button" href="#menu">메뉴 보기</a>
+      <a class="button ghost" href="#visit">방문 정보</a>
+    </div>
+  </header>
+
+  <main>
+    <section>
+      <h2>이런 때 좋아요</h2>
+      <ul class="cards">
+        <li><strong>아이 간식</strong><span>한입 크기라 나눠 먹기 부담이 적어요.</span></li>
+        <li><strong>가벼운 포장</strong><span>아침·점심으로 빠르게 챙기기 좋아요.</span></li>
+        <li><strong>앞산·영대병원 근처</strong><span>이동 중에 가볍게 들르기 좋은 봉덕동 김밥집이에요.</span></li>
+        <li><strong>단체주문 대환영</strong><span>종교단체, 산악회, 학교, 학원, 기사님 등 다양한 곳에서 단체주문을 받고 있어요.</span></li>
+      </ul>
+    </section>
+
+    <section id="menu">
+      <h2>메뉴</h2>
+      <ul class="menu">
+        <li><span>꼬마김밥 5줄</span><span>4,000원</span></li>
+        <li><span>꼬마김밥 10줄</span><span>8,000원</span></li>
+        <li><span>와사비크래마요 김밥 4줄</span><span>5,600원</span></li>
+        <li><span>매콤진미 김밥 4줄</span><span>5,200원</span></li>
+        <li><span>불어묵 김밥 4줄</span><span>4,800원</span></li>
+        <li><span>유부 김밥 4줄</span><span>4,400원</span></li>
+        <li><span>선비 김치우동</span><span>7,000원</span></li>
+        <li><span>국물떡볶이 (순한맛·매운맛)</span><span>7,000원</span></li>
+        <li><span>쫄면</span><span>7,000원</span></li>
+        <li><span>선비우동</span><span>5,500원</span></li>
+        <li><span>어묵탕</span><span>5,000원</span></li>
+        <li><span>라면</span><span>4,000원</span></li>
+        <li><span>청양고추 소스</span><span>500원</span></li>
+        <li><span>스리라차 마요 소스</span><span>500원</span></li>
+      </ul>
+      <p class="note">메뉴와 가격은 바뀔 수 있으니 방문 전 매장에 확인해 주세요.</p>
+    </section>
+
+    <section id="visit">
+      <h2>방문 정보</h2>
+      <dl class="info">
+        <div><dt>위치</dt><dd>{{ with .Site.Params.address }}{{ . }}{{ else }}대구 남구 봉덕동{{ end }}</dd></div>
+        <div><dt>영업시간</dt><dd>월–금 08:00–20:00 (라스트오더 19:30)<br>토 08:00–18:00 (라스트오더 17:30)<br>일 08:30–13:00 (라스트오더 12:30)</dd></div>
+        {{ with .Site.Params.phone }}<div><dt>전화</dt><dd><a href="tel:{{ . }}">{{ . }}</a></dd></div>{{ end }}
+        {{ with .Site.Params.parking }}<div><dt>주차</dt><dd>{{ . }}</dd></div>{{ end }}
+        {{ with .Site.Params.services }}<div><dt>편의</dt><dd>{{ . }}</dd></div>{{ end }}
+        <div><dt>위생</dt><dd>식품안심업소 · 세스코 해충방지 관리</dd></div>
+        {{ with .Site.Params.groupOrder }}<div><dt>단체주문</dt><dd>{{ . }}</dd></div>{{ end }}
+      </dl>
+      {{ with .Site.Params.naverPlace }}<p class="actions"><a class="button" href="{{ . }}" target="_blank" rel="noopener">네이버 플레이스에서 보기</a></p>{{ end }}
+    </section>
+
+    <section>
+      <h2>자주 묻는 질문</h2>
+      <details>
+        <summary>봉덕동에서 김밥 포장하기 좋은 곳인가요?</summary>
+        <p>선비꼬마김밥 봉덕점은 대구 남구 봉덕동에서 한입 크기 꼬마김밥을 포장하기 좋은 김밥·분식집입니다.</p>
+      </details>
+      <details>
+        <summary>아이 간식으로도 괜찮나요?</summary>
+        <p>꼬마김밥은 한입 크기라 아이와 나눠 먹는 간식이나 가벼운 한 끼로 부담이 적습니다.</p>
+      </details>
+      <details>
+        <summary>위생 관리는 어떻게 하나요?</summary>
+        <p>식품안심업소로 운영하고 있으며, 세스코 해충방지 관리를 받고 있습니다.</p>
+      </details>
+      <details>
+        <summary>단체주문도 가능한가요?</summary>
+        <p>네, 단체주문 대환영입니다. 종교단체, 산악회, 학교, 학원, 기사님 등 다양한 곳에서 단체주문을 받고 있습니다. 수량과 시간은 전화로 문의해 주세요.</p>
+      </details>
+      <details>
+        <summary>주차는 어떻게 하나요?</summary>
+        <p>아파트 단지 내 상가주차장을 이용할 수 있습니다. 가게 앞은 주차단속 구역이라 10분 이내 주정차만 가능합니다.</p>
+      </details>
+      <details>
+        <summary>앞산이나 영대병원 근처에서 들를 수 있나요?</summary>
+        <p>대구 남구 신촌길 94 상가 106호에 있어 앞산·영대병원 방면으로 이동할 때 가볍게 포장하기 좋습니다.</p>
+      </details>
+    </section>
+  </main>
+
+  <footer>
+    <p>{{ .Site.Title }} · {{ .Site.Params.area }}</p>
+  </footer>
+</body>
+</html>
