@@ -1,7 +1,8 @@
 baseURL = "https://sinddongss-dotcom.github.io/seonbi-bongdeok/"
 locale = "ko-KR"
 title = "선비꼬마김밥 봉덕점"
-disableKinds = ["taxonomy", "term", "RSS", "sitemap"]
+disableKinds = ["taxonomy", "term", "RSS"]
+enableRobotsTXT = true
 
 [params]
   description = "대구 남구 봉덕동 꼬마김밥 포장 맛집, 선비꼬마김밥 봉덕점 소개 페이지입니다. 앞산·영대병원 근처에서 가볍게 포장하기 좋은 한입 김밥과 분식 메뉴, 단체주문, 영업시간, 위치를 안내합니다."
