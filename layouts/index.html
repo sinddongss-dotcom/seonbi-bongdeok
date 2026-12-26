@@ -56,7 +56,6 @@
     <h1>선비꼬마김밥<br>봉덕점</h1>
     <p class="lead">한입 크기라 가볍게 나눠 먹기 좋은 꼬마김밥.<br>앞산·영대병원 근처에서 포장 한 끼가 필요할 때 들러보세요.</p>
     <p class="badges"><span>식품안심업소</span><span>세스코 해충방지 관리</span></p>
-    <p class="badges"><span>12월 25일(금) 성탄절 휴무</span></p>
     <div class="actions">
       <a class="button" href="#menu">메뉴 보기</a>
       <a class="button ghost" href="#visit">방문 정보</a>
@@ -99,7 +98,7 @@
       <h2>방문 정보</h2>
       <dl class="info">
         <div><dt>위치</dt><dd>{{ with .Site.Params.address }}{{ . }}{{ else }}대구 남구 봉덕동{{ end }}</dd></div>
-        <div><dt>영업시간</dt><dd>월–금 08:00–20:00 (라스트오더 19:30)<br>토 08:00–18:00 (라스트오더 17:30)<br>일 08:30–13:00 (라스트오더 12:30)<br>12월 25일(금) 성탄절 휴무</dd></div>
+        <div><dt>영업시간</dt><dd>월–금 08:00–20:00 (라스트오더 19:30)<br>토 08:00–18:00 (라스트오더 17:30)<br>일 08:30–13:00 (라스트오더 12:30)</dd></div>
         {{ with .Site.Params.phone }}<div><dt>전화</dt><dd><a href="tel:{{ . }}">{{ . }}</a></dd></div>{{ end }}
         {{ with .Site.Params.parking }}<div><dt>주차</dt><dd>{{ . }}</dd></div>{{ end }}
         {{ with .Site.Params.services }}<div><dt>편의</dt><dd>{{ . }}</dd></div>{{ end }}
