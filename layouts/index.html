@@ -12,7 +12,6 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="{{ .Permalink }}">
   <link rel="canonical" href="{{ .Permalink }}">
-  <link rel="stylesheet" href="{{ "css/style.css" | relURL }}">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -51,13 +50,98 @@
     ]
   }
   </script>
+<style>
+:root{--ink:#2b2118;--muted:#7a6a58;--paper:#fff8ec;--seaweed:#1e4634;--seaweed2:#2c6e4f;--carrot:#f2762e;--egg:#f7b731;--danmuji:#ffd23f;--red:#d64541;--line:#ecd9b8}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;line-height:1.65}
+.hero{position:relative;padding:64px 24px 48px;text-align:center;overflow:hidden;background:radial-gradient(circle at 50% -10%,#ffe9b8,var(--paper) 65%)}
+.hero:before{content:"";position:absolute;inset:auto 0 0;height:26px;background:repeating-linear-gradient(90deg,var(--red) 0 26px,#fff 26px 52px);opacity:.85}
+.eyebrow{margin:0 0 10px;color:var(--carrot);font-weight:800;letter-spacing:.06em}
+h1{margin:0;font-size:clamp(44px,11vw,80px);line-height:1.05;letter-spacing:-.04em;color:var(--seaweed)}
+h1 .hl{background:linear-gradient(transparent 62%,var(--danmuji) 62%)}
+.lead{margin:20px auto 0;color:var(--muted);font-size:18px}
+.plate{width:min(420px,88vw);margin:26px auto 4px;display:block;filter:drop-shadow(0 14px 18px rgba(90,60,20,.18))}
+.badges{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:20px 0 0}
+.badges span{padding:6px 14px;border:2px dashed var(--seaweed2);border-radius:999px;color:var(--seaweed);font-weight:800;font-size:14px;background:#fff;transform:rotate(-1.5deg)}
+.badges span:nth-child(2){transform:rotate(1.5deg);border-color:var(--carrot);color:var(--carrot)}
+.actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:28px}
+.button{padding:13px 26px;border-radius:999px;background:var(--seaweed);color:#fff;font-weight:800;text-decoration:none;box-shadow:0 4px 0 #123324}
+.button.ghost{background:#fff;color:var(--seaweed);border:2px solid var(--seaweed);box-shadow:0 4px 0 var(--line)}
+main{width:min(880px,calc(100% - 40px));margin:0 auto;padding:10px 0 64px}
+section{padding:36px 0;border-top:2px dashed var(--line)}
+section:first-child{border-top:0}
+h2{margin:0 0 20px;font-size:30px;letter-spacing:-.03em;color:var(--seaweed)}
+h2 .ico{margin-right:8px}
+.notice{margin-top:24px;padding:22px;border:2px solid var(--carrot);border-radius:20px;background:#fff3e2;text-align:center}
+.notice h2{margin-bottom:8px;color:var(--carrot)}
+.notice p{margin:0}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:0;padding:0;list-style:none}
+.cards li{padding:22px;border:2px solid var(--line);border-radius:20px;background:#fff}
+.cards li:nth-child(odd){transform:rotate(-.6deg)}
+.cards li:nth-child(even){transform:rotate(.6deg)}
+.cards strong,.cards span{display:block}
+.cards strong{color:var(--seaweed);font-size:18px}
+.cards span{margin-top:8px;color:var(--muted)}
+.menu-card{background:#fff;border:2px solid var(--line);border-radius:8px;padding:26px 26px 14px;box-shadow:0 10px 24px rgba(90,60,20,.08);position:relative}
+.menu-card:before{content:"";position:absolute;top:-2px;left:0;right:0;height:10px;background:radial-gradient(circle at 10px -4px,transparent 9px,#fff 10px);background-size:20px 10px}
+.menu{margin:0;padding:0;list-style:none}
+.menu li{display:flex;align-items:baseline;gap:10px;padding:13px 2px;border-bottom:1px dashed var(--line);font-size:18px}
+.menu li .dots{flex:1;border-bottom:2px dotted #d9c49a;transform:translateY(-4px)}
+.menu li .price{font-weight:800;color:var(--carrot);white-space:nowrap}
+.menu li .tag{font-size:12px;font-weight:800;color:#fff;background:var(--red);border-radius:999px;padding:2px 8px;white-space:nowrap}
+.note{color:var(--muted);font-size:14px}
+.info{margin:0}
+.info div{display:grid;grid-template-columns:110px 1fr;gap:16px;padding:14px 4px;border-bottom:1px dashed var(--line)}
+.info dt{font-weight:800;color:var(--seaweed)}
+.info dd{margin:0;color:var(--muted)}
+.info a{color:var(--carrot);font-weight:700}
+details{padding:16px 4px;border-bottom:1px dashed var(--line)}
+summary{cursor:pointer;font-weight:700}
+details p{color:var(--muted)}
+footer{padding:36px 24px;text-align:center;color:#fff;background:var(--seaweed)}
+footer .rolls{font-size:22px;letter-spacing:6px}
+
+</style>
 </head>
 <body>
   <header class="hero">
     <p class="eyebrow">대구 남구 봉덕동 · 꼬마김밥 포장</p>
-    <h1>선비꼬마김밥<br>봉덕점</h1>
+    <h1>선비<span class="hl">꼬마김밥</span><br>봉덕점</h1>
+    <svg class="plate" viewBox="0 0 440 300" role="img" aria-label="꼬마김밥 한 접시 일러스트">
+      <path d="M150 38 q8 -16 0 -30 M220 34 q8 -16 0 -30 M290 38 q8 -16 0 -30" stroke="#e8c98a" stroke-width="6" fill="none" stroke-linecap="round"/>
+      <ellipse cx="220" cy="205" rx="195" ry="72" fill="#ffffff" stroke="#ecd9b8" stroke-width="4"/>
+      <ellipse cx="220" cy="198" rx="158" ry="54" fill="#fff8ec" stroke="#f3e2bd" stroke-width="3"/>
+      <g stroke="#123324" stroke-width="3">
+        <circle cx="118" cy="188" r="34" fill="#1e4634"/><circle cx="118" cy="188" r="25" fill="#fffdf6"/>
+        <circle cx="182" cy="168" r="36" fill="#1e4634"/><circle cx="182" cy="168" r="27" fill="#fffdf6"/>
+        <circle cx="252" cy="172" r="36" fill="#1e4634"/><circle cx="252" cy="172" r="27" fill="#fffdf6"/>
+        <circle cx="318" cy="192" r="34" fill="#1e4634"/><circle cx="318" cy="192" r="25" fill="#fffdf6"/>
+        <circle cx="150" cy="226" r="33" fill="#1e4634"/><circle cx="150" cy="226" r="24" fill="#fffdf6"/>
+        <circle cx="220" cy="222" r="35" fill="#1e4634"/><circle cx="220" cy="222" r="26" fill="#fffdf6"/>
+        <circle cx="288" cy="228" r="32" fill="#1e4634"/><circle cx="288" cy="228" r="23" fill="#fffdf6"/>
+      </g>
+      <g>
+        <rect x="104" y="180" width="28" height="9" rx="4" fill="#f2762e"/><rect x="106" y="192" width="24" height="8" rx="4" fill="#f7b731"/>
+        <rect x="166" y="159" width="32" height="10" rx="5" fill="#ffd23f"/><rect x="168" y="172" width="28" height="9" rx="4" fill="#f2762e"/>
+        <rect x="236" y="163" width="32" height="10" rx="5" fill="#f7b731"/><rect x="238" y="176" width="28" height="9" rx="4" fill="#ffd23f"/>
+        <rect x="304" y="184" width="28" height="9" rx="4" fill="#f2762e"/><rect x="306" y="196" width="24" height="8" rx="4" fill="#ffd23f"/>
+        <rect x="137" y="218" width="27" height="9" rx="4" fill="#f7b731"/><rect x="139" y="230" width="23" height="8" rx="4" fill="#f2762e"/>
+        <rect x="204" y="213" width="32" height="10" rx="5" fill="#f2762e"/><rect x="206" y="226" width="28" height="9" rx="4" fill="#ffd23f"/>
+        <rect x="275" y="220" width="26" height="9" rx="4" fill="#ffd23f"/><rect x="277" y="232" width="22" height="8" rx="4" fill="#f7b731"/>
+      </g>
+      <g transform="rotate(24 356 84)">
+        <rect x="348" y="-30" width="7" height="190" rx="3" fill="#b07a45"/>
+        <rect x="364" y="-30" width="7" height="190" rx="3" fill="#96622f"/>
+      </g>
+      <circle cx="356" cy="96" r="30" fill="#1e4634" stroke="#123324" stroke-width="3"/>
+      <circle cx="356" cy="96" r="22" fill="#fffdf6"/>
+      <rect x="342" y="88" width="28" height="9" rx="4" fill="#f2762e"/>
+      <rect x="344" y="100" width="24" height="8" rx="4" fill="#ffd23f"/>
+      <path d="M52 252 q14 -12 28 0 q-14 10 -28 0Z" fill="#ffd23f" stroke="#e0a800" stroke-width="3"/>
+      <path d="M362 256 q14 -12 28 0 q-14 10 -28 0Z" fill="#ffd23f" stroke="#e0a800" stroke-width="3"/>
+    </svg>
     <p class="lead">한입 크기라 가볍게 나눠 먹기 좋은 꼬마김밥.<br>앞산·영대병원 근처에서 포장 한 끼가 필요할 때 들러보세요.</p>
-    <p class="badges"><span>식품안심업소</span><span>세스코 해충방지 관리</span></p>
+    <p class="badges"><span>식품안심업소</span><span>세스코 해충방지 관리</span><span>온누리상품권 사용 가능</span></p>
     <div class="actions">
       <a class="button" href="#menu">메뉴 보기</a>
       <a class="button ghost" href="#visit">방문 정보</a>
@@ -65,12 +149,12 @@
   </header>
 
   <main>
-    <section class="notice" style="margin-top:24px;padding:22px;border:2px solid var(--accent);border-radius:20px;background:var(--accent-soft);text-align:center;">
-      <h2 style="margin-bottom:8px;">연말연시 영업 안내</h2>
-      <p style="margin:0;">12월 31일(목)은 정상 영업하고, 1월 1일(금)은 오후 2시까지 단축 영업합니다. 배달 앱 주문은 오후 1시 30분에 마감해요. 1월 2일(토)은 정상 영업하고, 1월 3일(일)은 하루 쉬어갑니다. 1월 4일(월) 오전 8시부터 정상 영업합니다. 새해 복 많이 받으세요.</p>
+    <section class="notice">
+      <h2>연말연시 영업 안내</h2>
+      <p>12월 31일(목)은 정상 영업하고, 1월 1일(금)은 오후 2시까지 단축 영업합니다. 배달 앱 주문은 오후 1시 30분에 마감해요. 1월 2일(토)은 정상 영업하고, 1월 3일(일)은 하루 쉬어갑니다. 1월 4일(월) 오전 8시부터 정상 영업합니다. 새해 복 많이 받으세요.</p>
     </section>
     <section>
-      <h2>이런 때 좋아요</h2>
+      <h2><span class="ico">🥢</span>이런 때 좋아요</h2>
       <ul class="cards">
         <li><strong>아이 간식</strong><span>한입 크기라 나눠 먹기 부담이 적어요.</span></li>
         <li><strong>가벼운 포장</strong><span>아침·점심으로 빠르게 챙기기 좋아요.</span></li>
@@ -80,28 +164,30 @@
     </section>
 
     <section id="menu">
-      <h2>메뉴</h2>
+      <h2><span class="ico">🍱</span>메뉴</h2>
+      <div class="menu-card">
       <ul class="menu">
-        <li><span>꼬마김밥 5줄</span><span>4,000원</span></li>
-        <li><span>꼬마김밥 10줄</span><span>8,000원</span></li>
-        <li><span>와사비크래마요 김밥 4줄</span><span>5,600원</span></li>
-        <li><span>매콤진미 김밥 4줄</span><span>5,200원</span></li>
-        <li><span>불어묵 김밥 4줄</span><span>4,800원</span></li>
-        <li><span>유부 김밥 4줄</span><span>4,400원</span></li>
-        <li><span>선비 김치우동</span><span>7,000원</span></li>
-        <li><span>국물떡볶이 (순한맛·매운맛)</span><span>7,000원</span></li>
-        <li><span>쫄면</span><span>7,000원</span></li>
-        <li><span>선비우동</span><span>5,500원</span></li>
-        <li><span>어묵탕</span><span>6,000원</span></li>
-        <li><span>라면</span><span>4,500원</span></li>
-        <li><span>청양고추 소스</span><span>500원</span></li>
-        <li><span>스리라차 마요 소스</span><span>500원</span></li>
+        <li><span>꼬마김밥 5줄</span><span class="tag">대표</span><span class="dots"></span><span class="price">4,000원</span></li>
+        <li><span>꼬마김밥 10줄</span><span class="dots"></span><span class="price">8,000원</span></li>
+        <li><span>와사비크래마요 김밥 4줄</span><span class="dots"></span><span class="price">5,600원</span></li>
+        <li><span>매콤진미 김밥 4줄</span><span class="dots"></span><span class="price">5,200원</span></li>
+        <li><span>불어묵 김밥 4줄</span><span class="dots"></span><span class="price">4,800원</span></li>
+        <li><span>유부 김밥 4줄</span><span class="dots"></span><span class="price">4,400원</span></li>
+        <li><span>선비 김치우동</span><span class="dots"></span><span class="price">7,000원</span></li>
+        <li><span>국물떡볶이 (순한맛·매운맛)</span><span class="dots"></span><span class="price">7,000원</span></li>
+        <li><span>쫄면</span><span class="dots"></span><span class="price">7,000원</span></li>
+        <li><span>선비우동</span><span class="dots"></span><span class="price">5,500원</span></li>
+        <li><span>어묵탕</span><span class="dots"></span><span class="price">6,000원</span></li>
+        <li><span>라면</span><span class="tag">홀 전용</span><span class="dots"></span><span class="price">4,500원</span></li>
+        <li><span>청양고추 소스</span><span class="dots"></span><span class="price">500원</span></li>
+        <li><span>스리라차 마요 소스</span><span class="dots"></span><span class="price">500원</span></li>
       </ul>
+      </div>
       <p class="note">메뉴와 가격은 바뀔 수 있으니 방문 전 매장에 확인해 주세요.</p>
     </section>
 
     <section id="visit">
-      <h2>방문 정보</h2>
+      <h2><span class="ico">📍</span>방문 정보</h2>
       <dl class="info">
         <div><dt>위치</dt><dd>{{ with .Site.Params.address }}{{ . }}{{ else }}대구 남구 봉덕동{{ end }}</dd></div>
         <div><dt>영업시간</dt><dd>월–금 08:00–20:00 (라스트오더 19:30)<br>토 08:00–18:00 (라스트오더 17:30)<br>일 08:30–13:00 (라스트오더 12:30)</dd></div>
@@ -115,7 +201,7 @@
     </section>
 
     <section>
-      <h2>자주 묻는 질문</h2>
+      <h2><span class="ico">💬</span>자주 묻는 질문</h2>
       <details>
         <summary>봉덕동에서 김밥 포장하기 좋은 곳인가요?</summary>
         <p>선비꼬마김밥 봉덕점은 대구 남구 봉덕동에서 한입 크기 꼬마김밥을 포장하기 좋은 김밥·분식집입니다.</p>
@@ -134,7 +220,7 @@
       </details>
       <details>
         <summary>주차는 어떻게 하나요?</summary>
-        <p>아파트 단지 내 상가주차장을 무료로 이용할 수 있습니다. 가게 앞은 주차단속 구역이라 10분 이내 주정차만 가능합니다.</p>
+        <p>아파트 단지 내 상가주차장을 무료로 이용할 수 있습니다. 가게 앞은 주차단속 구역이라 10분 이내 주정차만 가능합니다. 점심시간(12:00–14:00)에는 주차단속을 하지 않아 편하게 이용하실 수 있어요.</p>
       </details>
       <details>
         <summary>앞산이나 영대병원 근처에서 들를 수 있나요?</summary>
@@ -144,6 +230,7 @@
   </main>
 
   <footer>
+    <p class="rolls">🍙 🍙 🍙</p>
     <p>{{ .Site.Title }} · {{ .Site.Params.area }}</p>
   </footer>
 <script data-goatcounter="https://seonbi-bongdeok.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
