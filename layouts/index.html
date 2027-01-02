@@ -47,6 +47,34 @@
         "opens": "08:30",
         "closes": "13:00"
       }
+    ],
+    "paymentAccepted": "현금, 신용카드, 온누리상품권",
+    "amenityFeature": [
+      {"@type": "LocationFeatureSpecification", "name": "아파트 상가 주차장 무료", "value": true}
+    ],
+    "hasMenu": {
+      "@type": "Menu",
+      "hasMenuItem": [
+        {"@type": "MenuItem", "name": "어묵탕", "offers": {"@type": "Offer", "price": "6000", "priceCurrency": "KRW"}},
+        {"@type": "MenuItem", "name": "라면 (홀 전용)", "offers": {"@type": "Offer", "price": "4500", "priceCurrency": "KRW"}},
+        {"@type": "MenuItem", "name": "유부김밥 4줄", "offers": {"@type": "Offer", "price": "4400", "priceCurrency": "KRW"}}
+      ]
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {"@type": "Question", "name": "영업시간은 어떻게 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "평일 08:00–20:00, 토요일 08:00–18:00, 일요일 08:30–13:00에 영업합니다."}},
+      {"@type": "Question", "name": "어디에 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "대구 남구 신촌길 94 상가 106호에 있습니다. 전화는 0507-1335-2758입니다."}},
+      {"@type": "Question", "name": "주차는 어떻게 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "아파트 단지 내 상가주차장을 무료로 이용할 수 있습니다. 가게 앞은 10분 이내 정차가 가능하고, 점심시간 12:00–14:00에는 주차단속을 하지 않습니다."}},
+      {"@type": "Question", "name": "단체주문도 가능한가요?", "acceptedAnswer": {"@type": "Answer", "text": "네, 단체주문 대환영입니다. 종교단체, 등산모임, 학교, 학원, 기사님 등 다양한 곳에서 단체주문을 받고 있습니다. 수량과 시간은 전화로 문의해 주세요."}},
+      {"@type": "Question", "name": "꼬마김밥 속에는 무엇이 들어가나요?", "acceptedAnswer": {"@type": "Answer", "text": "당근, 계란지단, 단무지 세 가지가 들어갑니다."}},
+      {"@type": "Question", "name": "라면도 포장할 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "라면은 홀 전용 메뉴입니다. 어묵탕은 6,000원, 라면은 4,500원, 유부김밥 4줄은 4,400원입니다."}},
+      {"@type": "Question", "name": "온누리상품권으로 결제할 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "네, 온누리상품권 사용이 가능합니다."}},
+      {"@type": "Question", "name": "위생 관리는 어떻게 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "식품안심업소로 운영하고 있으며, 세스코 해충방지 관리를 받고 있습니다."}}
     ]
   }
   </script>
@@ -127,7 +155,7 @@ footer .rolls{font-size:22px;letter-spacing:6px}
         <li><strong>아이 간식</strong><span>한입 크기라 나눠 먹기 부담이 적어요.</span></li>
         <li><strong>가벼운 포장</strong><span>아침·점심으로 빠르게 챙기기 좋아요.</span></li>
         <li><strong>앞산·영대병원 근처</strong><span>이동 중에 가볍게 들르기 좋은 봉덕동 김밥집이에요.</span></li>
-        <li><strong>단체주문 대환영</strong><span>종교단체, 산악회, 학교, 학원, 기사님 등 다양한 곳에서 단체주문을 받고 있어요.</span></li>
+        <li><strong>단체주문 대환영</strong><span>종교단체, 등산모임, 학교, 학원, 기사님 등 다양한 곳에서 단체주문을 받고 있어요.</span></li>
       </ul>
     </section>
 
@@ -184,11 +212,31 @@ footer .rolls{font-size:22px;letter-spacing:6px}
       </details>
       <details>
         <summary>단체주문도 가능한가요?</summary>
-        <p>네, 단체주문 대환영입니다. 종교단체, 산악회, 학교, 학원, 기사님 등 다양한 곳에서 단체주문을 받고 있습니다. 수량과 시간은 전화로 문의해 주세요.</p>
+        <p>네, 단체주문 대환영입니다. 종교단체, 등산모임, 학교, 학원, 기사님 등 다양한 곳에서 단체주문을 받고 있습니다. 수량과 시간은 전화로 문의해 주세요.</p>
       </details>
       <details>
         <summary>주차는 어떻게 하나요?</summary>
         <p>아파트 단지 내 상가주차장을 무료로 이용할 수 있습니다. 가게 앞은 주차단속 구역이라 10분 이내 주정차만 가능합니다. 점심시간(12:00–14:00)에는 주차단속을 하지 않아 편하게 이용하실 수 있어요.</p>
+      </details>
+      <details>
+        <summary>영업시간은 어떻게 되나요?</summary>
+        <p>평일 08:00–20:00, 토요일 08:00–18:00, 일요일 08:30–13:00에 영업합니다.</p>
+      </details>
+      <details>
+        <summary>어디에 있나요?</summary>
+        <p>대구 남구 신촌길 94 상가 106호에 있습니다. 전화는 0507-1335-2758입니다.</p>
+      </details>
+      <details>
+        <summary>꼬마김밥 속에는 무엇이 들어가나요?</summary>
+        <p>당근, 계란지단, 단무지 세 가지가 들어갑니다.</p>
+      </details>
+      <details>
+        <summary>라면도 포장할 수 있나요?</summary>
+        <p>라면은 홀 전용 메뉴입니다. 어묵탕은 6,000원, 라면은 4,500원, 유부김밥 4줄은 4,400원입니다.</p>
+      </details>
+      <details>
+        <summary>온누리상품권으로 결제할 수 있나요?</summary>
+        <p>네, 온누리상품권 사용이 가능합니다.</p>
       </details>
       <details>
         <summary>앞산이나 영대병원 근처에서 들를 수 있나요?</summary>
